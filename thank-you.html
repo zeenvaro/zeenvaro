@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commande confirmée — Merci pour votre confiance | ZEENVARO</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="page-wrapper">
+
+  <!-- ── Minimal Header ────────────────────────────────────── -->
+  <header class="site-header" role="banner">
+    <div class="container site-header__inner">
+      <a href="/" class="site-logo" aria-label="Zeenvaro — Accueil">
+        <svg class="site-logo__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="20" fill="#1E3A2F"/>
+          <path d="M20 8C20 8 14 13 14 20C14 23.3 16.7 26 20 26C23.3 26 26 23.3 26 20C26 13 20 8 20 8Z" fill="#B8963E" opacity="0.9"/>
+          <path d="M20 14C20 14 16 17.5 16 21C16 23.2 17.8 25 20 25C22.2 25 24 23.2 24 21C24 17.5 20 14 20 14Z" fill="white" opacity="0.85"/>
+        </svg>
+        <span class="site-logo__wordmark">ZEENV<span>A</span>RO</span>
+      </a>
+
+      <div class="site-header__actions">
+        <a href="/" class="btn btn--ghost btn--sm" style="font-size:var(--text-xs);">
+          ← Retourner à la boutique
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="has-sticky-header">
+    <section class="section section--sm">
+      <div class="container" style="max-width:640px;">
+
+        <!-- ── FALLBACK STATE (IF NO RECENT ORDER FOUND) ─────── -->
+        <div id="no-order-fallback" class="checkout-form-card text-center" style="display:none;padding:var(--sp-8) var(--sp-6);">
+          <div style="font-size:48px;margin-bottom:var(--sp-3);">📦</div>
+          <h1 style="font-family:var(--font-display);font-size:var(--text-xl);margin-bottom:var(--sp-2);">
+            Nous ne trouvons pas de commande récente.
+          </h1>
+          <p style="font-size:var(--text-xs);color:var(--text-muted);margin-bottom:var(--sp-5);">
+            Il semble que vous soyez arrivé sur cette page directement sans effectuer de commande.
+          </p>
+          <a href="/" class="btn btn--primary">
+            Retourner à la boutique
+          </a>
+        </div>
+
+        <!-- ── CONFIRMED ORDER CONTENT (POPULATED DYNAMICALLY) ── -->
+        <div id="order-content" style="display:none;">
+
+          <!-- 01. HERO -->
+          <div class="confirmation-hero animate-on-scroll">
+            <div class="confirmation-icon" aria-hidden="true" style="background:var(--forest-pale);color:var(--forest);font-weight:700;">
+              ✓
+            </div>
+            <span class="section__eyebrow" style="margin-bottom:var(--sp-2);">COMMANDE CONFIRMÉE</span>
+            <h1 class="confirmation-title" id="confirm-hero-title">Merci pour votre confiance.</h1>
+            <p class="confirmation-subtitle" id="confirm-greeting">
+              Votre commande Zeenvaro a bien été enregistrée et est en cours de traitement.
+            </p>
+            <div style="margin-top:var(--sp-3);">
+              <span class="badge badge--popular" style="font-size:11px;background:var(--forest-pale);color:var(--forest);border:1px solid rgba(30,58,47,0.2);">💵 Paiement à la livraison</span>
+            </div>
+          </div>
+
+          <!-- 02. ORDER NUMBER & DATE -->
+          <div style="text-align:center;margin-bottom:var(--sp-6);" class="animate-on-scroll">
+            <div style="display:inline-flex;align-items:center;gap:var(--sp-3);padding:8px 16px;background:var(--bg-alt);border:1px solid var(--border-light);border-radius:var(--radius-full);font-size:var(--text-xs);color:var(--text-secondary);flex-wrap:wrap;justify-content:center;">
+              <span>Commande <strong id="confirm-order-id" style="color:var(--forest);">#ZV-00000</strong></span>
+              <span>·</span>
+              <span>Date : <strong id="confirm-order-date">Aujourd'hui</strong></span>
+              <button onclick="navigator.clipboard?.writeText(document.getElementById('confirm-order-id').textContent);this.textContent='Copié !';" style="background:none;border:none;color:var(--forest);font-weight:600;cursor:pointer;font-size:11px;text-decoration:underline;">Copier</button>
+            </div>
+          </div>
+
+          <!-- 03. ORDER SUMMARY CARD -->
+          <div class="checkout-form-card animate-on-scroll" style="margin-bottom:var(--sp-6);">
+            <h2 style="font-family:var(--font-display);font-size:var(--text-lg);font-weight:600;margin-bottom:var(--sp-5);padding-bottom:var(--sp-3);border-bottom:1px solid var(--border-light);display:flex;justify-content:space-between;align-items:center;">
+              <span>Détails de la commande</span>
+              <span class="badge badge--popular" style="font-size:10px;" id="confirm-pack-badge">2 POTS</span>
+            </h2>
+
+            <!-- Product Details -->
+            <div class="checkout-product-preview" style="margin-bottom:var(--sp-4);">
+              <div class="checkout-product-preview__img">
+                <img src="product-main.png" alt="Zeenvaro Magnésium Complex Gummies" id="confirm-product-img">
+              </div>
+              <div class="checkout-product-preview__info">
+                <div class="checkout-product-preview__name" id="confirm-product-name">Magnesium Complex Gummies</div>
+                <div class="checkout-product-preview__pack" id="confirm-pack-name">2 Pots (279 DH)</div>
+                <div class="checkout-product-preview__price" id="confirm-item-price">279 DH</div>
+              </div>
+            </div>
+
+            <!-- Customer Details -->
+            <div style="background:var(--bg-alt);padding:var(--sp-4);border-radius:var(--radius-md);margin-bottom:var(--sp-4);font-size:var(--text-xs);line-height:1.6;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <span style="font-weight:700;color:var(--text-primary);">Adresse de livraison :</span>
+                <a href="https://wa.me/212726471824?text=Bonjour, je souhaite vérifier l'adresse de ma commande." target="_blank" rel="noopener" style="color:var(--forest);text-decoration:underline;">Une erreur ? Contacter le support</a>
+              </div>
+              <div><strong id="confirm-name-val">—</strong> · <span id="confirm-phone-val">—</span></div>
+              <div id="confirm-address-val" style="color:var(--text-secondary);">—</div>
+              <div id="confirm-city-val" style="color:var(--text-secondary);font-weight:600;">—</div>
+            </div>
+
+            <!-- Financial Breakdown -->
+            <div style="display:flex;flex-direction:column;gap:var(--sp-2);padding-top:var(--sp-3);border-top:1px solid var(--border-light);">
+              <div class="cart-summary-line">
+                <span style="color:var(--text-muted);">Pack sélectionné</span>
+                <span id="confirm-summary-pack">2 Pots</span>
+              </div>
+              <div class="cart-summary-line">
+                <span style="color:var(--text-muted);">Mode de paiement</span>
+                <span style="font-weight:600;">Paiement à la livraison</span>
+              </div>
+              <div class="cart-summary-line">
+                <span style="color:var(--text-muted);">Frais de livraison</span>
+                <span style="color:var(--success);font-weight:600;">Gratuite</span>
+              </div>
+              <div class="checkout-total-box" style="margin-top:var(--sp-3);">
+                <div class="checkout-total-box__label">Total à payer à la livraison</div>
+                <div class="checkout-total-box__amount" id="confirm-total-val">279 DH</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 04. COD REASSURANCE -->
+          <div class="cod-info-box animate-on-scroll" style="background:var(--gold-pale);border-color:var(--gold-light);margin-bottom:var(--sp-6);">
+            <div class="cod-info-box__icon">💳</div>
+            <div class="cod-info-box__text">
+              <strong>Vous ne payez rien maintenant.</strong> Le paiement sera effectué en espèces lors de la réception de votre commande. Vous réglez <strong id="confirm-cod-amount" style="color:#5a4414;">279 DH</strong> au livreur.
+            </div>
+          </div>
+
+          <!-- 05. NEXT STEPS TIMELINE -->
+          <div class="checkout-form-card animate-on-scroll" style="margin-bottom:var(--sp-6);">
+            <h2 style="font-family:var(--font-display);font-size:var(--text-lg);font-weight:600;margin-bottom:var(--sp-5);">
+              Et maintenant ?
+            </h2>
+            <div class="why-list">
+              <div class="why-item">
+                <div class="why-item__icon" style="background:var(--forest-pale);color:var(--forest);font-weight:700;">01</div>
+                <div class="why-item__content">
+                  <div class="why-item__title">Confirmation</div>
+                  <p class="why-item__text">Notre équipe peut vous contacter par téléphone pour confirmer les informations de votre commande.</p>
+                </div>
+              </div>
+              <div class="why-item">
+                <div class="why-item__icon" style="background:var(--forest-pale);color:var(--forest);font-weight:700;">02</div>
+                <div class="why-item__content">
+                  <div class="why-item__title">Préparation</div>
+                  <p class="why-item__text">Votre commande Zeenvaro est préparée avec soin et expédiée rapidement.</p>
+                </div>
+              </div>
+              <div class="why-item">
+                <div class="why-item__icon" style="background:var(--forest-pale);color:var(--forest);font-weight:700;">03</div>
+                <div class="why-item__content">
+                  <div class="why-item__title">Livraison</div>
+                  <p class="why-item__text">Vous recevez votre commande et effectuez le paiement à la livraison.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 06. PHONE REMINDER -->
+          <div style="padding:var(--sp-4) var(--sp-5);background:var(--forest-pale);border:1px solid rgba(30,58,47,0.15);border-radius:var(--radius-md);margin-bottom:var(--sp-6);display:flex;gap:var(--sp-3);align-items:center;" class="animate-on-scroll">
+            <div style="font-size:24px;flex-shrink:0;">📱</div>
+            <div style="font-size:var(--text-xs);color:var(--forest);line-height:1.5;">
+              <strong>Gardez votre téléphone à portée de main.</strong><br>
+              Notre équipe peut vous contacter pour confirmer les détails et l'horaire de votre livraison.
+            </div>
+          </div>
+
+          <!-- 07. WHATSAPP SUPPORT CTA -->
+          <div class="checkout-form-card animate-on-scroll" style="margin-bottom:var(--sp-6);text-align:center;">
+            <h3 style="font-family:var(--font-display);font-size:var(--text-md);font-weight:600;margin-bottom:var(--sp-2);">
+              Besoin d'aide ?
+            </h3>
+            <p style="font-size:var(--text-xs);color:var(--text-muted);margin-bottom:var(--sp-4);">
+              Une question concernant votre commande ? Notre équipe est disponible pour vous accompagner.
+            </p>
+            <a href="https://wa.me/212726471824?text=Bonjour, je viens de passer une commande Zeenvaro."
+               target="_blank" rel="noopener"
+               class="btn btn--whatsapp btn--full btn--lg">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.107 1.509 5.843L.057 23.882a.5.5 0 0 0 .613.613l6.039-1.452A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.965 0-3.81-.53-5.395-1.453l-.386-.228-3.99.96.977-3.905-.252-.402A9.96 9.96 0 0 1 2 12c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10z"/></svg>
+              WhatsApp Zeenvaro
+            </a>
+          </div>
+
+          <!-- 08. RETURN TO SHOP -->
+          <div style="text-align:center;margin-block:var(--sp-6);" class="animate-on-scroll">
+            <h2 style="font-family:var(--font-display);font-size:var(--text-xl);margin-bottom:var(--sp-2);">
+              Merci de faire confiance à Zeenvaro.
+            </h2>
+            <p style="font-size:var(--text-sm);color:var(--text-muted);max-width:44ch;margin-inline:auto;margin-bottom:var(--sp-5);">
+              Nous sommes heureux de vous accompagner dans votre routine bien-être au quotidien.
+            </p>
+            <a href="/" class="btn btn--secondary">
+              Découvrir la boutique
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer style="background:var(--forest);padding:var(--sp-8) var(--sp-5);text-align:center;margin-top:var(--sp-8);">
+    <div class="container" style="max-width:600px;">
+      <p style="font-family:var(--font-display);font-size:var(--text-lg);color:var(--gold);letter-spacing:0.1em;margin-bottom:var(--sp-2);">ZEENVARO</p>
+      <p style="font-size:var(--text-xs);color:rgba(255,255,255,0.6);margin-bottom:var(--sp-4);">
+        Support WhatsApp : +212 7 26 47 18 24 · Email : contact@zeenvaro.com
+      </p>
+      <p style="font-size:var(--text-xs);color:rgba(255,255,255,0.3);">© 2024 Zeenvaro. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script src="js/analytics.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const rawData = localStorage.getItem('zeenvaro_last_order');
+      const fallbackEl = document.getElementById('no-order-fallback');
+      const contentEl = document.getElementById('order-content');
+
+      if (!rawData) {
+        fallbackEl.style.display = 'block';
+        contentEl.style.display = 'none';
+        return;
+      }
+
+      let order;
+      try {
+        order = JSON.parse(rawData);
+      } catch(e) {
+        fallbackEl.style.display = 'block';
+        contentEl.style.display = 'none';
+        return;
+      }
+
+      if (!order || !order.orderId) {
+        fallbackEl.style.display = 'block';
+        contentEl.style.display = 'none';
+        return;
+      }
+
+      // Valid Order: Display Content
+      fallbackEl.style.display = 'none';
+      contentEl.style.display = 'block';
+
+      // Dynamic Fields
+      const name = order.customerName || order.fullname || '';
+      const phone = order.phone || '';
+      const city = order.city || 'Maroc';
+      const address = order.address || '';
+      const total = order.total || order.subtotal || 279;
+      const orderId = order.orderId;
+      const packName = order.packName || (order.packQuantity ? (order.packQuantity + ' Pots') : '2 Pots');
+      const pricePerPot = order.pricePerPot ? ` (${order.pricePerPot} DH/pot)` : '';
+
+      document.getElementById('confirm-order-id').textContent = '#' + orderId;
+      document.getElementById('confirm-order-date').textContent = order.timestamp ? new Date(order.timestamp).toLocaleDateString('fr-FR') : 'Aujourd\'hui';
+
+      if (name) {
+        document.getElementById('confirm-hero-title').textContent = `Merci ${name}.`;
+        document.getElementById('confirm-greeting').textContent = `Merci ${name}, votre commande est confirmée.`;
+        document.getElementById('confirm-name-val').textContent = name;
+      }
+
+      if (phone) document.getElementById('confirm-phone-val').textContent = phone;
+      if (city) document.getElementById('confirm-city-val').textContent = city;
+      if (address) document.getElementById('confirm-address-val').textContent = address;
+
+      document.getElementById('confirm-pack-badge').textContent = packName.toUpperCase();
+      document.getElementById('confirm-pack-name').textContent = `${packName} · ${total} DH${pricePerPot}`;
+      document.getElementById('confirm-summary-pack').textContent = packName;
+      document.getElementById('confirm-item-price').textContent = total + ' DH';
+      document.getElementById('confirm-total-val').textContent = total + ' DH';
+      document.getElementById('confirm-cod-amount').textContent = total + ' DH';
+
+      if (typeof Analytics !== 'undefined') {
+        Analytics.trackPurchase({ orderId: orderId, subtotal: total });
+      }
+    });
+  </script>
+
+</body>
+</html>

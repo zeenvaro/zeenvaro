@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commander — Paiement à la livraison | ZEENVARO</title>
+  <meta name="description" content="Finalisez votre commande Zeenvaro. Paiement à la livraison au Maroc — remplissez vos coordonnées en 1 clic.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://www.zeenvaro.com/checkout.html">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="page-wrapper">
+
+  <!-- ── Minimal Header ────────────────────────────────────── -->
+  <header class="site-header" role="banner" style="position:sticky;top:0;z-index:1000;">
+    <div class="container site-header__inner" style="justify-content:space-between;">
+      <a href="/" class="site-logo" aria-label="Zeenvaro — Accueil">
+        <svg class="site-logo__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="20" fill="#1E3A2F"/>
+          <path d="M20 8C20 8 14 13 14 20C14 23.3 16.7 26 20 26C23.3 26 26 23.3 26 20C26 13 20 8 20 8Z" fill="#B8963E" opacity="0.9"/>
+          <path d="M20 14C20 14 16 17.5 16 21C16 23.2 17.8 25 20 25C22.2 25 24 23.2 24 21C24 17.5 20 14 20 14Z" fill="white" opacity="0.85"/>
+        </svg>
+        <span class="site-logo__wordmark">ZEENV<span>A</span>RO</span>
+      </a>
+
+      <!-- Secure Checkout Badge -->
+      <div style="display:flex;align-items:center;gap:6px;font-size:var(--text-xs);color:var(--forest);font-weight:600;">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+        <span>Commande 100% sécurisée</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ── Progress Bar ──────────────────────────────────────── -->
+    <div style="background:var(--bg-alt);border-bottom:1px solid var(--border-light);padding-block:var(--sp-3);text-align:center;">
+      <div class="container" style="display:flex;justify-content:center;align-items:center;gap:var(--sp-4);font-size:var(--text-xs);color:var(--text-muted);">
+        <span>1. Panier</span>
+        <span aria-hidden="true">→</span>
+        <span style="color:var(--forest);font-weight:700;">2. Informations</span>
+        <span aria-hidden="true">→</span>
+        <span>3. Confirmation</span>
+      </div>
+    </div>
+
+    <section class="section section--sm">
+      <div class="container">
+        <div class="checkout-wrapper">
+
+          <!-- ═══════════════════════════════════════════════════
+               LEFT COLUMN: FORM & SELECTION
+               ═══════════════════════════════════════════════════ -->
+          <div>
+            <div class="checkout-form-card">
+
+              <h1 class="checkout-form-card__title" style="margin-bottom:var(--sp-4);">Finaliser votre commande</h1>
+
+              <!-- COD Reassurance Banner -->
+              <div class="cod-info-box" style="margin-bottom:var(--sp-6);">
+                <div class="cod-info-box__icon" aria-hidden="true">💳</div>
+                <div class="cod-info-box__text">
+                  <strong>Paiement à la livraison</strong> — Vous payez uniquement en espèces lors de la réception de votre colis. Aucun paiement en ligne requis.
+                </div>
+              </div>
+
+              <!-- ── PACK SELECTOR (CHOIX DE L'OFFRE) ─────────── -->
+              <div style="margin-bottom:var(--sp-6);">
+                <div class="pdp-label" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--sp-3);">
+                  <span>1. Choisissez votre pack :</span>
+                  <span style="font-size:11px;color:var(--forest);font-weight:600;">Modification instantanée</span>
+                </div>
+
+                <div class="offer-selector" role="radiogroup" aria-label="Sélection du pack dans la commande">
+
+                  <!-- OPTION 1: 1 POT -->
+                  <div class="offer-card" data-pack="1" role="radio" aria-checked="false" tabindex="0">
+                    <div class="offer-card__radio" aria-hidden="true"></div>
+                    <div class="offer-card__pots" aria-hidden="true">
+                      <div class="pack-thumb-wrap pack-thumb-wrap--1">
+                        <img src="product-main.png" alt="1 Pot">
+                      </div>
+                    </div>
+                    <div class="offer-card__info">
+                      <div class="offer-card__title">1 Pot</div>
+                      <div class="offer-card__subtitle">Offre Découverte</div>
+                    </div>
+                    <div class="offer-card__price-block">
+                      <div class="offer-card__price">199 DH</div>
+                      <div class="offer-card__per-pot">199 DH/pot</div>
+                    </div>
+                    <div class="offer-card__badge-wrap">
+                      <span class="badge" style="font-size:9px;padding:2px 6px;background:var(--border-light);color:var(--text-secondary);">DÉCOUVERTE</span>
+                    </div>
+                  </div>
+
+                  <!-- OPTION 2: 2 POTS (DEFAULT HERO) -->
+                  <div class="offer-card offer-card--selected" data-pack="2" role="radio" aria-checked="true" tabindex="0">
+                    <div class="offer-card__radio" aria-hidden="true"></div>
+                    <div class="offer-card__pots" aria-hidden="true">
+                      <div class="pack-thumb-wrap pack-thumb-wrap--2">
+                        <img src="product-main.png" alt="Pot 1">
+                        <img src="product-main.png" alt="Pot 2">
+                      </div>
+                    </div>
+                    <div class="offer-card__info">
+                      <div class="offer-card__title">2 Pots</div>
+                      <div class="offer-card__subtitle">2 mois de bien-être</div>
+                    </div>
+                    <div class="offer-card__price-block">
+                      <div class="offer-card__price">279 DH</div>
+                      <div class="offer-card__per-pot">139,5 DH/pot</div>
+                    </div>
+                    <div class="offer-card__badge-wrap">
+                      <span class="badge badge--popular" style="font-size:9px;padding:2px 7px;">⭐ MOST POPULAR</span>
+                    </div>
+                  </div>
+
+                  <!-- OPTION 3: 3 POTS -->
+                  <div class="offer-card" data-pack="3" role="radio" aria-checked="false" tabindex="0">
+                    <div class="offer-card__radio" aria-hidden="true"></div>
+                    <div class="offer-card__pots" aria-hidden="true">
+                      <div class="pack-thumb-wrap pack-thumb-wrap--3">
+                        <img src="product-main.png" alt="Pot 1">
+                        <img src="product-main.png" alt="Pot 2">
+                        <img src="product-main.png" alt="Pot 3">
+                      </div>
+                    </div>
+                    <div class="offer-card__info">
+                      <div class="offer-card__title">3 Pots</div>
+                      <div class="offer-card__subtitle">3 mois de bien-être</div>
+                    </div>
+                    <div class="offer-card__price-block">
+                      <div class="offer-card__price">399 DH</div>
+                      <div class="offer-card__per-pot">133 DH/pot</div>
+                    </div>
+                    <div class="offer-card__badge-wrap">
+                      <span class="badge badge--value" style="font-size:9px;padding:2px 7px;">BEST VALUE</span>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- ── CHECKOUT FORM ───────────────────────────── -->
+              <form id="checkout-form" novalidate>
+                <div style="display:flex;flex-direction:column;gap:var(--sp-5);">
+
+                  <h2 style="font-family:var(--font-display);font-size:var(--text-lg);font-weight:600;padding-bottom:var(--sp-2);border-bottom:1px solid var(--border-light);">
+                    2. Vos coordonnées
+                  </h2>
+
+                  <!-- Nom complet -->
+                  <div class="form-group">
+                    <label class="form-label" for="fullname">Nom complet <span>*</span></label>
+                    <input class="form-input" type="text" id="fullname" name="fullname"
+                           placeholder="Prénom Nom" required autocomplete="name">
+                    <span class="form-error" role="alert"></span>
+                  </div>
+
+                  <!-- Numéro de Téléphone (Format Marocain) -->
+                  <div class="form-group">
+                    <label class="form-label" for="phone">Téléphone <span>*</span></label>
+                    <div class="phone-input-wrap">
+                      <span class="phone-prefix">🇲🇦 +212</span>
+                      <input class="form-input" type="tel" id="phone" name="phone"
+                             placeholder="06 XX XX XX XX" required autocomplete="tel">
+                    </div>
+                    <span class="form-error" role="alert"></span>
+                  </div>
+
+                  <h2 style="font-family:var(--font-display);font-size:var(--text-lg);font-weight:600;padding-bottom:var(--sp-2);border-bottom:1px solid var(--border-light);margin-top:var(--sp-2);">
+                    3. Adresse de livraison
+                  </h2>
+
+                  <!-- Ville (Toutes les villes du Maroc) -->
+                  <div class="form-group">
+                    <label class="form-label" for="city">Ville <span>*</span></label>
+                    <select class="form-input form-select" id="city" name="city" required>
+                      <option value="" disabled selected>Sélectionnez votre ville</option>
+                      <option value="Casablanca">Casablanca</option>
+                      <option value="Rabat">Rabat</option>
+                      <option value="Marrakech">Marrakech</option>
+                      <option value="Fès">Fès</option>
+                      <option value="Tanger">Tanger</option>
+                      <option value="Agadir">Agadir</option>
+                      <option value="Meknès">Meknès</option>
+                      <option value="Oujda">Oujda</option>
+                      <option value="Kénitra">Kénitra</option>
+                      <option value="Tétouan">Tétouan</option>
+                      <option value="Salé">Salé</option>
+                      <option value="Nador">Nador</option>
+                      <option value="Béni Mellal">Béni Mellal</option>
+                      <option value="El Jadida">El Jadida</option>
+                      <option value="Khouribga">Khouribga</option>
+                      <option value="Safi">Safi</option>
+                      <option value="Laâyoune">Laâyoune</option>
+                      <option value="Mohammedia">Mohammedia</option>
+                      <option value="Settat">Settat</option>
+                      <option value="Berrechid">Berrechid</option>
+                      <option value="Al Hoceïma">Al Hoceïma</option>
+                      <option value="Dakhla">Dakhla</option>
+                      <option value="Essaouira">Essaouira</option>
+                      <option value="Ifrane">Ifrane</option>
+                      <option value="Ahfir">Ahfir</option>
+                      <option value="Ain El Aouda">Ain El Aouda</option>
+                      <option value="Ain Harrouda">Ain Harrouda</option>
+                      <option value="Ain Taoujdate">Ain Taoujdate</option>
+                      <option value="Aït Melloul">Aït Melloul</option>
+                      <option value="Aït Ourir">Aït Ourir</option>
+                      <option value="Arbaoua">Arbaoua</option>
+                      <option value="Arfoud">Arfoud</option>
+                      <option value="Asilah">Asilah</option>
+                      <option value="Azemmour">Azemmour</option>
+                      <option value="Azrou">Azrou</option>
+                      <option value="Ben Ahmed">Ben Ahmed</option>
+                      <option value="Ben Guérir">Ben Guérir</option>
+                      <option value="Benslimane">Benslimane</option>
+                      <option value="Berkane">Berkane</option>
+                      <option value="Biougra">Biougra</option>
+                      <option value="Boujniba">Boujniba</option>
+                      <option value="Bouznika">Bouznika</option>
+                      <option value="Dar Bouazza">Dar Bouazza</option>
+                      <option value="Demnate">Demnate</option>
+                      <option value="El Aïoun Sidi Mellouk">El Aïoun Sidi Mellouk</option>
+                      <option value="El Hajeb">El Hajeb</option>
+                      <option value="El Kelaâ des Sraghna">El Kelaâ des Sraghna</option>
+                      <option value="Er-Rich">Er-Rich</option>
+                      <option value="Errachidia">Errachidia</option>
+                      <option value="Es-Semara">Es-Semara</option>
+                      <option value="Fnideq">Fnideq</option>
+                      <option value="Fquih Ben Salah">Fquih Ben Salah</option>
+                      <option value="Guelmim">Guelmim</option>
+                      <option value="Guercif">Guercif</option>
+                      <option value="Had Soualem">Had Soualem</option>
+                      <option value="Inezgane">Inezgane</option>
+                      <option value="Jerada">Jerada</option>
+                      <option value="Karia Ba Mohamed">Karia Ba Mohamed</option>
+                      <option value="Kassita">Kassita</option>
+                      <option value="Kelaât M'Gouna">Kelaât M'Gouna</option>
+                      <option value="Khémisset">Khémisset</option>
+                      <option value="Khénifra">Khénifra</option>
+                      <option value="Ksar El Kébir">Ksar El Kébir</option>
+                      <option value="Larache">Larache</option>
+                      <option value="M'diq">M'diq</option>
+                      <option value="Madagh">Madagh</option>
+                      <option value="Mahdia">Mahdia</option>
+                      <option value="Martil">Martil</option>
+                      <option value="Mechra Bel Ksiri">Mechra Bel Ksiri</option>
+                      <option value="Médiouna">Médiouna</option>
+                      <option value="Midelt">Midelt</option>
+                      <option value="Mirleft">Mirleft</option>
+                      <option value="Missour">Missour</option>
+                      <option value="Moulay Bousselham">Moulay Bousselham</option>
+                      <option value="Moulay Driss Zerhoun">Moulay Driss Zerhoun</option>
+                      <option value="Moulay Yacoub">Moulay Yacoub</option>
+                      <option value="Nouaceur">Nouaceur</option>
+                      <option value="Ouarzazate">Ouarzazate</option>
+                      <option value="Oued Zem">Oued Zem</option>
+                      <option value="Ouezzane">Ouezzane</option>
+                      <option value="Ouled Teïma">Ouled Teïma</option>
+                      <option value="Outat El Haj">Outat El Haj</option>
+                      <option value="Rissani">Rissani</option>
+                      <option value="Saïdia">Saïdia</option>
+                      <option value="Sefrou">Sefrou</option>
+                      <option value="Sidi Bennour">Sidi Bennour</option>
+                      <option value="Sidi Bou Othmane">Sidi Bou Othmane</option>
+                      <option value="Sidi Ifni">Sidi Ifni</option>
+                      <option value="Sidi Kacem">Sidi Kacem</option>
+                      <option value="Sidi Rahal">Sidi Rahal</option>
+                      <option value="Sidi Slimane">Sidi Slimane</option>
+                      <option value="Sidi Yahya El Gharb">Sidi Yahya El Gharb</option>
+                      <option value="Skhirat">Skhirat</option>
+                      <option value="Souk El Arbaâ">Souk El Arbaâ</option>
+                      <option value="Tafraout">Tafraout</option>
+                      <option value="Tan-Tan">Tan-Tan</option>
+                      <option value="Taounate">Taounate</option>
+                      <option value="Taourirt">Taourirt</option>
+                      <option value="Tarfaya">Tarfaya</option>
+                      <option value="Taroudant">Taroudant</option>
+                      <option value="Taza">Taza</option>
+                      <option value="Témara">Témara</option>
+                      <option value="Tinejdad">Tinejdad</option>
+                      <option value="Tinghir">Tinghir</option>
+                      <option value="Tiznit">Tiznit</option>
+                      <option value="Youssoufia">Youssoufia</option>
+                      <option value="Zagora">Zagora</option>
+                      <option value="Zaïo">Zaïo</option>
+                      <option value="Zoumi">Zoumi</option>
+                      <option value="Autre ville">Autre ville</option>
+                    </select>
+                    <span class="form-error" role="alert"></span>
+                  </div>
+
+                  <!-- Adresse complète -->
+                  <div class="form-group">
+                    <label class="form-label" for="address">Adresse complète <span>*</span></label>
+                    <input class="form-input" type="text" id="address" name="address"
+                           placeholder="Rue, quartier, immeuble, n° appart..." required autocomplete="street-address">
+                    <span class="form-error" role="alert"></span>
+                  </div>
+
+                  <!-- Mode de Paiement Selected Card -->
+                  <div style="margin-top:var(--sp-2);">
+                    <h2 style="font-family:var(--font-display);font-size:var(--text-lg);font-weight:600;padding-bottom:var(--sp-2);border-bottom:1px solid var(--border-light);margin-bottom:var(--sp-4);">
+                      4. Mode de paiement
+                    </h2>
+                    <div style="padding:var(--sp-4);background:var(--forest-pale);border:2px solid var(--forest);border-radius:var(--radius-md);display:flex;align-items:center;gap:var(--sp-4);">
+                      <div style="width:20px;height:20px;border-radius:50%;background:var(--forest);display:flex;align-items:center;justify-content:center;color:white;font-size:11px;flex-shrink:0;">✓</div>
+                      <div>
+                        <div style="font-weight:700;font-size:var(--text-sm);color:var(--forest);">💵 Paiement à la livraison (Cash on Delivery)</div>
+                        <div style="font-size:var(--text-xs);color:var(--text-secondary);margin-top:2px;">Vous payez en espèces au livreur dès la réception de votre colis.</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Error Alert Box -->
+                  <div id="checkout-error" class="cod-info-box" style="display:none;background:var(--error);border-color:var(--error);">
+                    <div class="cod-info-box__icon">⚠️</div>
+                    <div class="cod-info-box__text" style="color:white;">
+                      Une erreur est survenue. Veuillez vérifier vos informations ou nous contacter sur WhatsApp.
+                    </div>
+                  </div>
+
+                  <!-- ── MAIN HIGH-CONTRAST DYNAMIC CTA ───────────── -->
+                  <div style="margin-top:var(--sp-4);">
+                    <button type="submit" class="btn btn--primary btn--full btn--lg" id="checkout-submit" style="font-size:var(--text-md);min-height:56px;">
+                      <span>Commander à 279 DH</span>
+                      <span aria-hidden="true">→</span>
+                    </button>
+
+                    <p style="text-align:center;font-size:var(--text-xs);color:var(--text-muted);margin-top:var(--sp-3);line-height:var(--leading-relaxed);">
+                      🔒 Paiement à la livraison au Maroc · Commande simple et sans engagement bancaire.
+                    </p>
+                  </div>
+
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- ═══════════════════════════════════════════════════
+               RIGHT COLUMN: ORDER SUMMARY & REASSURANCE
+               ═══════════════════════════════════════════════════ -->
+          <div class="checkout-order-summary">
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--sp-5);">
+              <h2 style="font-family:var(--font-display);font-size:var(--text-xl);font-weight:600;">
+                Récapitulatif
+              </h2>
+              <span class="badge badge--popular" style="font-size:10px;" id="checkout-summary-badge">2 POTS</span>
+            </div>
+
+            <!-- Product Preview -->
+            <div class="checkout-product-preview">
+              <div class="checkout-product-preview__img">
+                <img src="product-main.png" alt="Zeenvaro Magnésium Complex Gummies">
+              </div>
+              <div class="checkout-product-preview__info">
+                <div class="checkout-product-preview__name">Magnesium Complex Gummies</div>
+                <div class="checkout-product-preview__pack" id="checkout-summary-pack">Pack 2 Pots (139,5 DH/pot)</div>
+                <div class="checkout-product-preview__price" id="checkout-subtotal">279 DH</div>
+              </div>
+            </div>
+
+            <!-- Collapsible Ingredients Accordion -->
+            <details style="margin-bottom:var(--sp-4);font-size:var(--text-xs);color:var(--text-secondary);border:1px solid var(--border-light);border-radius:var(--radius-md);padding:var(--sp-3);">
+              <summary style="font-weight:600;cursor:pointer;color:var(--forest);">Voir la composition du produit</summary>
+              <div style="margin-top:var(--sp-3);line-height:1.6;border-top:1px solid var(--border-light);padding-top:var(--sp-2);">
+                <p><strong>Bisglycinate de magnésium :</strong> 200 mg/gummy</p>
+                <p><strong>Racine de Valériane :</strong> 200 mg/gummy</p>
+                <p><strong>Format :</strong> 25 gummies par pot · Pectine végétale · Arômes naturels de Fruits Rouges sans sucre ajouté.</p>
+              </div>
+            </details>
+
+            <!-- Summary lines -->
+            <div style="display:flex;flex-direction:column;gap:var(--sp-2);padding-block:var(--sp-4);border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light);margin-block:var(--sp-4);">
+              <div class="cart-summary-line">
+                <span>Sous-total</span>
+                <span id="checkout-summary-total">279 DH</span>
+              </div>
+              <div class="cart-summary-line">
+                <span>Livraison au Maroc</span>
+                <span style="color:var(--success);font-weight:600;">Gratuite</span>
+              </div>
+            </div>
+
+            <!-- Final Prominent Total Box -->
+            <div class="checkout-total-box">
+              <div class="checkout-total-box__label">Total à payer à la livraison</div>
+              <div class="checkout-total-box__amount">279 DH</div>
+            </div>
+
+            <!-- Call Expectation Message -->
+            <div class="cod-info-box" style="margin-top:var(--sp-4);">
+              <div class="cod-info-box__icon" aria-hidden="true">📞</div>
+              <div class="cod-info-box__text">
+                <strong>Confirmation téléphonique :</strong> Notre équipe vous appellera après validation pour confirmer l'horaire de livraison.
+              </div>
+            </div>
+
+            <!-- Trust Signals -->
+            <div style="margin-top:var(--sp-5);display:flex;flex-direction:column;gap:var(--sp-2);font-size:var(--text-xs);color:var(--text-secondary);">
+              <div style="display:flex;align-items:center;gap:6px;">✓ <strong>Paiement à la livraison</strong> (Cash on Delivery)</div>
+              <div style="display:flex;align-items:center;gap:6px;">✓ <strong>Livraison partout au Maroc</strong></div>
+              <div style="display:flex;align-items:center;gap:6px;">✓ <strong>Produit Zeenvaro authentique</strong></div>
+              <div style="display:flex;align-items:center;gap:6px;">✓ <strong>Support client 7j/7</strong></div>
+            </div>
+
+            <!-- WhatsApp Secondary Support Element -->
+            <div style="margin-top:var(--sp-6);padding-top:var(--sp-5);border-top:1px solid var(--border-light);text-align:center;">
+              <p style="font-size:var(--text-xs);color:var(--text-muted);margin-bottom:var(--sp-3);">
+                Des questions sur votre commande ?
+              </p>
+              <a href="https://wa.me/212726471824?text=Bonjour, j'ai une question sur ma commande Zeenvaro."
+                 target="_blank" rel="noopener"
+                 class="btn btn--whatsapp btn--full btn--sm"
+                 id="checkout-wa-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.107 1.509 5.843L.057 23.882a.5.5 0 0 0 .613.613l6.039-1.452A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.965 0-3.81-.53-5.395-1.453l-.386-.228-3.99.96.977-3.905-.252-.402A9.96 9.96 0 0 1 2 12c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10z"/></svg>
+                Discuter sur WhatsApp
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── Minimal Footer ────────────────────────────────────── -->
+  <footer style="background:var(--forest);padding:var(--sp-6) var(--sp-5);text-align:center;">
+    <p style="font-size:var(--text-xs);color:rgba(255,255,255,0.5);">
+      © 2024 Zeenvaro · <a href="legal.html" style="color:inherit;text-decoration:underline;">Mentions légales</a> · <a href="privacy.html" style="color:inherit;text-decoration:underline;">Confidentialité</a>
+    </p>
+  </footer>
+
+  <script src="js/analytics.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/checkout.js"></script>
+
+</body>
+</html>
